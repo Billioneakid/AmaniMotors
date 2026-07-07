@@ -1,0 +1,20 @@
+#Uploads
+uploads/
+
+#VS Code
+.vscode/
+
+#PHPStorm
+.idea/
+
+#Logs
+*.log
+
+# Environment files
+.env
+.env.*
+
+# OS Files
+
+Thumbs.dp
+.DS_Store
