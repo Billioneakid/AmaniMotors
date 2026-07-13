@@ -62,6 +62,9 @@ content="width=device-width, initial-scale=1.0">
 <link rel="stylesheet"
 href="/car_marketplace/style.css">
 
+<link rel="icon" type="image/png" href="/car_marketplace/assets/images/favicon.png">
+
+
 <link rel="stylesheet"
 href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 
@@ -76,11 +79,21 @@ href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
 <div class="container">
 
 <a
-class="navbar-brand fw-bold"
+class="navbar-brand d-flex align-items-center"
 href="/car_marketplace/"
 >
 
-🚘 AmaniMotors
+     <img src="/car_marketplace/assets/images/logo-light.png"
+         alt="AmaniMotors"
+         class="site-logo me-2"
+         >
+
+
+       <span class="fw-bold">
+
+       AmaniMotors
+       
+       </span>  
 
 </a>
 

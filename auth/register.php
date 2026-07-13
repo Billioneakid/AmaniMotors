@@ -97,7 +97,10 @@ if(isset($_POST['register'])){
 <div class="auth-card">
 
 <div class="auth-logo">
-🚘
+    <img src="../assets/images/logo-dark.png"
+     alt="AmaniMotors"
+     class="login-logo"
+     >
 </div>
 
 <h2 class="auth-title">

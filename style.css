@@ -354,7 +354,18 @@ canvas{
 
     font-size:2rem;
 
-    margin-bottom:15px;
+    margin-bottom:20px;
+}
+
+.login-logo{
+    width: 140px;
+    height: auto;
+    transition: 0.3s ease;
+}
+
+.login-logo:hover{
+
+    transform: scale(1.05);
 }
 
 .auth-title{
@@ -433,3 +444,29 @@ canvas{
     background:#f8f9fa;
     padding:10px;
 }
+
+/*Logo*/
+
+.site-logo{
+
+    width: 52px;
+    height: auto;
+    transition: 3s ease;
+
+}
+
+.navbar-brand{
+    font-size: 1.4rem;
+    letter-spacing:.5px;
+
+}
+.navbar-brand img{
+    height: 50px;
+    width: auto;
+    transition: 0.3s;
+}
+
+.navbar-brand:hover .site-logo{
+    transform:rotate(-5deg) scale(1.08);
+}
+

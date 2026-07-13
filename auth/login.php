@@ -60,7 +60,10 @@ $user['status'] == 'suspended'
 <div class="auth-card">
 
 <div class="auth-logo">
-🚘
+<img 
+     src="../assets/images/logo-dark.png"
+     alt="AmaniMotors"
+     class="login-logo">
 </div>
 
 <h2 class="auth-title">
@@ -143,7 +146,7 @@ Login
 
 <div class="auth-footer">
 
-New to Car Marketplace?
+New to AmaniMotors?
 
 <a href="register.php">
 

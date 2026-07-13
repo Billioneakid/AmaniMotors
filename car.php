@@ -86,6 +86,7 @@ $similarCars = $similar->get_result();
     <link rel="stylesheet" href="style.css?v=<?php echo time(); ?>">
 
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="icon" type="image/png" href="assets/images/favicon.png">
 
 </head>
 
@@ -97,8 +98,17 @@ $similarCars = $similar->get_result();
 
         <div class="container">
 
-            <a class="navbar-brand fw-bold" href="index.php">
-                🚘 AmaniMotors
+            <a class="navbar-brand d-flex align-items-center" href="index.php">
+                <img 
+                src="assets/images/logo.png" 
+                alt="Amani Motors Logo"
+                height="50"
+                class="me-2"
+                >
+
+                <span class="fw-bold fs-4">
+                    AmaniMotors
+                </span>
             </a>
 
         </div>

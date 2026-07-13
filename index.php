@@ -39,6 +39,8 @@ $result = $conn->query($sql);
 
 <link rel="stylesheet" href="style.css">
 
+<link rel="icon" type="image/png" href="assets/images/favicon.png">
+
 </head>
 
 <body>
@@ -49,8 +51,21 @@ $result = $conn->query($sql);
 
 <div class="container">
 
-<a class="navbar-brand fw-bold" href="#">
-🚘 AmaniMotors
+<a class="navbar-brand d-flex align-items-center" href="index.php">
+
+<img
+src="assets/images/logo-light.png"
+alt="AmaniMotors"
+height="52"
+class="me-2"
+>
+
+<span class="fw-bold fs-4">
+    
+   AmaniMotors
+
+</span>
+
 </a>
 
 <button class="navbar-toggler"
@@ -114,11 +129,11 @@ Favorites
 <div class="container text-center text-white">
 
 <h1 class="display-4 fw-bold">
-Find Your Dream Car
+Drive Your Dream Car
 </h1>
 
 <p class="lead">
-Buy and sell cars easily in Kenya
+Kenya's Trusted Car Marketplace
 </p>
 
 <form method="GET"
@@ -437,16 +452,123 @@ View Details
 
 <!-- FOOTER -->
 
-<footer class="bg-dark text-white mt-5 py-4">
+<footer class="bg-dark text-white mt-5 py-5">
 
-<div class="container text-center">
+<div class="container">
 
-<p class="mb-0">
+<div class="row">
 
-© <?php echo date('Y'); ?>
-  AmaniMotors Kenya
+<div class="col-md-4 mb-4">
+
+<img
+src="assets/images/logo-light.png"
+height="70"
+class="mb-3"
+alt="AmaniMotors">
+
+<p>
+
+Kenya's trusted online marketplace for buying and selling vehicles.
 
 </p>
+
+</div>
+
+<div class="col-md-4 mb-4">
+
+<h5>
+
+Quick Links
+
+</h5>
+
+<ul class="list-unstyled">
+
+<li>
+
+<a href="index.php" class="text-white text-decoration-none">
+
+Home
+
+</a>
+
+</li>
+
+<li>
+
+<a href="dashboard/post_car.php" class="text-white text-decoration-none">
+
+Sell Car
+
+</a>
+
+</li>
+
+<li>
+
+<a href="favorites.php" class="text-white text-decoration-none">
+
+Favorites
+
+</a>
+
+</li>
+
+<li>
+
+<a href="auth/login.php" class="text-white text-decoration-none">
+
+Login
+
+</a>
+
+</li>
+
+</ul>
+
+</div>
+
+<div class="col-md-4 mb-4">
+
+<h5>
+
+Contact
+
+</h5>
+
+<p>
+
+📧 info@amanimotors.co.ke
+
+</p>
+
+<p>
+
+📞 +254 700 000 000
+
+</p>
+
+<p>
+
+📍 Mombasa, Kenya
+
+</p>
+
+</div>
+
+</div>
+
+<hr class="border-secondary">
+
+<div class="text-center">
+
+© <?php echo date('Y'); ?>
+
+<strong>AmaniMotors</strong>
+
+All Rights Reserved.
+
+</div>
 
 </div>
 
