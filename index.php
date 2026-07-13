@@ -7,6 +7,36 @@ ini_set('display_errors',1);
 
 include 'includes/db.php';
 
+$conditions = ["cars.status='approved'"];
+
+if(!empty($_GET['make'])){
+
+    $make = $conn->real_escape_string($_GET['make']);
+
+    $conditions[] = "cars.make='$make'";
+
+}
+
+if(isset($_GET['price'])){
+
+    $price = (int)$_GET['price'];
+
+    $conditions[] = "cars.price <= $price";
+
+}
+
+if(isset($_GET['min']) && isset($_GET['max'])){
+
+    $min = (int)$_GET['min'];
+
+    $max = (int)$_GET['max'];
+
+    $conditions[] = "cars.price BETWEEN $min AND $max";
+
+}
+
+$where = implode(" AND ", $conditions);
+
 $sql = "
 SELECT
  cars.*,
@@ -18,9 +48,9 @@ LEFT JOIN car_images ci
 ON ci.car_id = cars.id
 AND ci.is_cover = 1
 
-WHERE cars.status='approved'
+WHERE $where
 
-ORDER BY cars.id DESC
+ORDER BY cars.featured DESC, cars.id DESC
 ";
 
 $result = $conn->query($sql);
@@ -182,74 +212,110 @@ Search
 
 <!-- FILTERS -->
 
-<div class="container mt-5">
+<!-- BRAND FILTER -->
 
-<div class="row" id="carResults">
+<div class="container my-5">
 
-<!-- SIDEBAR -->
+<h3 class="fw-bold text-center mb-4">
 
-<div class="col-lg-3">
+Browse by Brand
 
-<div class="card shadow-sm p-3 mb-4">
+</h3>
 
-<h5 class="fw-bold mb-3">
-Filters
-</h5>
+<div class="brand-grid">
 
-<form method="GET">
+<a href="?make=Toyota" class="brand-item">
+<img src="assets/brands/toyota.png">
+<span>Toyota</span>
+</a>
 
-<select name="make" class="form-select mb-3">
+<a href="?make=Mercedes-BENZ" class="brand-item">
+<img src="assets/brands/mercedes.png">
+<span>Mercedes</span>
+</a>
 
-<option value="">
-All Makes
-</option>
+<a href="?make=BMW" class="brand-item">
+<img src="assets/brands/bmw.png">
+<span>BMW</span>
+</a>
 
-<option>Toyota</option>
-<option>BMW</option>
-<option>Mercedes</option>
-<option>Nissan</option>
-<option>Honda</option>
+<a href="?make=Ford" class="brand-item">
+<img src="assets/brands/ford.png">
+<span>Ford</span>
+</a>
 
-</select>
+<a href="?make=Honda" class="brand-item">
+<img src="assets/brands/honda.png">
+<span>Honda</span>
+</a>
 
-<select name="fuel"
-class="form-select mb-3">
-
-<option value="">
-Fuel Type
-</option>
-
-<option>Petrol</option>
-<option>Diesel</option>
-<option>Hybrid</option>
-
-</select>
-
-<input
-type="number"
-name="min_price"
-class="form-control mb-3"
-placeholder="Min Price"
->
-
-<input
-type="number"
-name="max_price"
-class="form-control mb-3"
-placeholder="Max Price"
->
-
-<button class="btn btn-dark w-100">
-
-Apply Filters
-
-</button>
-
-</form>
+<a href="?make=Nissan" class="brand-item">
+<img src="assets/brands/nissan.png">
+<span>Nissan</span>
+</a>
 
 </div>
 
 </div>
+
+
+<!-- PRICE FILTER -->
+
+<div class="container mb-5">
+
+<h3 class="fw-bold text-center mb-4">
+
+Browse by Budget
+
+</h3>
+
+<div class="budget-buttons">
+
+<a href="?price=500000" class="btn btn-outline-dark">
+
+Below 500K
+
+</a>
+
+<a href="?min=500000&max=1000000" class="btn btn-outline-dark">
+
+500K - 1M
+
+</a>
+
+<a href="?min=1000000&max=2000000" class="btn btn-outline-dark">
+
+1M - 2M
+
+</a>
+
+<a href="?min=2000000&max=3000000" class="btn btn-outline-dark">
+
+2M - 3M
+
+</a>
+
+<a href="?min=3000000&max=5000000" class="btn btn-outline-dark">
+
+3M - 5M
+
+</a>
+
+<a href="?min=5000000" class="btn btn-dark">
+
+5M+
+
+</a>
+
+</div>
+
+</div>
+
+
+
+
+
+
 
 <!-- CAR LISTINGS -->
 
